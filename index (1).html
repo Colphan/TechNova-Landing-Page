@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova Landing Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>  
+    <div class="logo">MiLogo</div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  
+    
+    <main>
+ 
+      <section  id="inicio" class="hero">
+        <h1>Bienvenido a mi Landing Page</h1>
+        <p>Una página moderna y responsive hecha con HTML y CSS</p>
+        <a href="#contacto" class="btn">Contáctame</a>
+      </section>
+
+      
+      <section class="features">
+        <div class="card">
+          <h3>Rápido</h3>
+          <p>Nuestros servicios garantizan velocidad y eficiencia en cada proyecto.</p>
+        </div>
+        <div class="card">
+          <h3>Seguro</h3>
+          <p>Tu información siempre protegida con tecnología de vanguardia.</p>
+        </div>
+        <div class="card">
+          <h3>Escalable</h3>
+          <p>Soluciones diseñadas para crecer junto con tu negocio.</p>
+        </div>
+      </section>
+
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Construimos tu presencia digital</h1>
+          <p>Soluciones web modernas, rápidas y seguras para tu negocio.</p>
+          <a href="#contacto" class="btn">Contáctanos</a>
+        </div>
+      </section>
+
+      <section id="servicios">
+        <h2>Mis Servicios</h2>
+        <div class="servicios-grid">
+          <div class="servicio">
+            <h3>Diseño Web</h3>
+            <p>Creación de páginas web modernas y responsivas.</p>
+          </div>
+          <div class="servicio">
+            <h3>Desarrollo Frontend</h3>
+            <p>Aplicaciones con HTML, CSS, y JavaScript.</p>
+          </div>
+          <div class="servicio">
+            <h3>Optimización</h3>
+            <p>Mejora de rendimiento y accesibilidad.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="portafolio" class="portafolio">
+        <h2>Mis Proyectos</h2>
+        <div class="galeria">
+
+          <div class="proyecto">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600" alt="Café">
+            <h3>Café Menu Project</h3>
+            <a href="https://github.com/Colphan/Cafe-menu.git" target="_blank" class="btn-proyecto">Ver Proyecto</a>
+          </div>
+
+          <div class="proyecto">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600" alt="Revista">
+            <h3>Magazine Project</h3>
+            <a href="https://github.com/Colphan/Magazine.git" target="_blank" class="btn-proyecto">Ver Proyecto</a>
+          </div>
+
+          <div class="proyecto">
+            <img src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=600" alt="Laptop tecnología">
+            <h3>TechNova LP Project</h3>
+            <a href="https://github.com/tuusuario/proyecto3" target="_blank" class="btn-proyecto">Ver Proyecto</a>
+          </div>
+
+        </div>
+      </section>
+
+
+      <section id="contacto" class="contact">
+        <h2>Contáctanos</h2>
+        <form>
+          <input type="text" placeholder="Tu nombre" required>
+          <input type="email" placeholder="Tu correo" required>
+          <textarea placeholder="Tu mensaje" required></textarea>
+          <button type="submit" class="btn">Enviar</button>
+        </form>
+      </section>
+
+    </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Mi Landing Page. Todos los derechos reservados.</p>
+  </footer>
+
+
+  <script>
+    // Seleccionamos todas las secciones y los enlaces del menú
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav ul li a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+
+      // Recorremos las secciones para ver cuál está en pantalla
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 60; // Ajuste por el header fijo
+        const sectionHeight = section.clientHeight;
+
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      // Quitamos "active" de todos y lo agregamos al actual
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+  
+
+</body>
+</html>
